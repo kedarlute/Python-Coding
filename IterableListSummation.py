@@ -1,0 +1,13 @@
+def main():
+    Marks = [78,90,56,98,77]  # Ordered, Indexed, Mutable, hetrogenous
+
+    for no in Marks:
+        print(no)
+
+    Marks[2] = 59  #Mutable
+    print("-"*90)
+    print(Marks[2])
+
+
+if __name__ == "__main__":
+    main()

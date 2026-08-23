@@ -1,0 +1,54 @@
+# Example of OOP in Python
+
+# 1. Encapsulation (data + methods together)
+class Car:
+    # this is mine, i am calling
+    def __init__(self, brand, model): # this is a constructor method that initializes the object of the class. It is called when an object of the class is created.
+        self.brand = brand      # public attribute
+        self.__model = model    # private attribute (encapsulation)
+
+    def get_model(self):
+        return self.__model
+
+    def set_model(self, model):
+        self.__model = model
+
+
+# 2. Inheritance (child class inherits parent class)
+class ElectricCar(Car): #multiple inheritance is also possible in python, but it is not recommended. It can lead to ambiguity and confusion. It is better to use composition instead of inheritance. Composition is a design principle that allows you to build complex objects by combining simpler ones. It is a way to achieve code reuse and flexibility. It is also known as "has-a" relationship. For example, a car has an engine, a bike has a wheel, etc.
+    def __init__(self, brand, model, battery_capacity):
+        super().__init__(brand, model) # calling base class constructor to initialize the object of the base class. It is a way to achieve code reuse and flexibility. It is also known as "is-a" relationship. For example, a car is a vehicle, a bike is a vehicle, etc.
+        self.battery_capacity = battery_capacity
+
+    def get_info(self):
+        return self.brand
+
+# 3. Polymorphism (same method, different behavior)
+def car_info(car, xyz="100"):
+    print(car.get_info())
+
+def car_info(car):
+    print(car.get_info())
+
+
+# 4. Abstraction (using abstract base class)
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+    @abstractmethod
+    def drive(self):
+        pass
+
+class Bike(Vehicle):
+    def drive(self):
+        print("Bike is being driven")
+
+# Usage
+tesla = ElectricCar("Tesla", "Model S", 100)
+bmw = ElectricCar("bmw", "Model S", 100)
+print(tesla.get_info())   # Inheritance + Encapsulation
+car_info(tesla)           # Polymorphism
+car_info(bmw,"200") 
+
+bike = Bike()
+bike.drive()              # Abstraction
