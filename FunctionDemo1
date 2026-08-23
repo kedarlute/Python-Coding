@@ -1,0 +1,10 @@
+def main():
+    print("Enter : ")
+
+if __name__ == "__main__":
+    main()    
+# Rule 
+# print and input should be main and not in user defined function
+# user defined function should not interact with end user
+# "How to write solid code" Book
+# "Clean Code" Book
